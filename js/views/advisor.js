@@ -12,7 +12,7 @@
     mount() {
       App.mountInline($('#chat-inline'));
       const c = $('#den'), maps = {}, p = App.byId.st100; let level = 2;
-      const map = (sh) => maps[sh] || (maps[sh] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok({ id: 'density-' + sh, w: i.naturalWidth, h: i.naturalHeight, src: i }); i.onerror = () => no(new Error('density map')); i.src = `img/maps/density-${sh}.png`; }));
+      const map = (sh) => maps[sh] || (maps[sh] = new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok({ id: 'density-' + sh, w: i.naturalWidth, h: i.naturalHeight, src: i }); i.onerror = () => no(new Error('density map')); i.src = `img/maps/density-${sh}.png`; }));
       function draw() {
         const sh = LEVELS[level], n = Math.round(sh / 35), w = Math.min(1500, Math.round(c.clientWidth * DPR)), h = Math.round(w * c.clientHeight / c.clientWidth); if (!w || !h) return;
         $('#den-s').textContent = fa(sh); $('#den-t').textContent = fa(SHANEH[sh]); $('#den-k').textContent = fa(n); $('#den-r').setAttribute('aria-valuetext', fa(sh) + ' شانه');

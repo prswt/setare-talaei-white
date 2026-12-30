@@ -13,7 +13,7 @@
   function map(id) {
     if (!maps.has(id)) {
       maps.set(id, new Promise((ok, no) => {
-        const im = new Image();
+        const im = new Image(); im.crossOrigin = 'anonymous';   // it goes into WebGL, also when a mirror serves the files from another origin
         im.onload = () => ok({ id, w: im.naturalWidth, h: im.naturalHeight, src: im });
         im.onerror = () => { maps.delete(id); no(new Error('knot map ' + id + ' did not load')); };
         im.src = `img/maps/${id}.png`;
